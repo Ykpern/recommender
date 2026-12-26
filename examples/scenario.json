@@ -1,0 +1,49 @@
+{
+  "k": 2,
+  "catalog": [
+    {
+      "title": "Python",
+      "tags": [
+        "python",
+        "backend"
+      ]
+    },
+    {
+      "title": "Cloud",
+      "tags": [
+        "cloud",
+        "devops"
+      ]
+    },
+    {
+      "title": "Security",
+      "tags": [
+        "security"
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "id": "a",
+      "tags": [
+        "python"
+      ],
+      "seen": [],
+      "relevant": [
+        "Python"
+      ]
+    },
+    {
+      "id": "b",
+      "tags": [
+        "cloud"
+      ],
+      "seen": [
+        "Python"
+      ],
+      "relevant": [
+        "Cloud"
+      ]
+    }
+  ]
+}
