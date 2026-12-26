@@ -8,20 +8,24 @@ This content-based recommender demonstrates the trade-off between finding releva
 
 The model uses cosine similarity of tag count vectors. The evaluation excludes previously seen items and measures relevance and catalog coverage. The diversity ranker iteratively selects a high-scoring candidate while penalizing its maximum tag similarity to items already selected.
 
+### Relevance and diversity reranking
+
+The reranker successively selects an item using a relevance term and a similarity penalty for already selected items.
+
 ```mermaid
 flowchart TD
-    A["Catalog and user interests"]
-    B["Score cosine similarity"]
-    C["Rerank for relevance and diversity"]
-    D["Recommendations and coverage"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    A["Catalog and user tags"] --> B["Exclude already seen titles"]
+    B --> C{"Candidates remain and selection below k?"}
+    C -->|No| J["Collect ranked titles and relevance hits"]
+    C -->|Yes| D["Calculate cosine similarity to interests"]
+    C -->|Yes| E["Calculate maximum similarity to selected items"]
+    D --> F["Combine relevance and diversity terms"]
+    E --> F
+    F --> G["Choose best scored candidate"]
+    G --> H["Append selection and remove candidate"]
+    H --> C
+    J --> K["Aggregate catalog coverage across profiles"]
 ```
-
-The two branches use the same input. `diversity_ranking.py` contributes its own findings to the report assembled by `recommendation_evaluation.py`, so the results can be inspected side by side.
 
 ## Getting started
 
